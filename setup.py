@@ -240,6 +240,8 @@ class cares_build_ext(build_ext):
                     directives[k] = v
                 self.cython_directives = directives
 
+            directives["freethreading_compatible"] = True
+
             self.distribution.ext_modules[:] = cythonize(
                 self.distribution.ext_modules,
                 compiler_directives=directives,
