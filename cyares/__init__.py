@@ -102,7 +102,7 @@ if sysconfig.get_config_var("Py_GIL_DISABLED") and sys.version_info[:2] == (3, 1
     )
 
 __author__ = "Vizonex"
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 __all__ = (
     "AI_ADDRCONFIG",
