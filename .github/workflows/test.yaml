@@ -11,9 +11,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
-permissions:
-  pull-requests: write
-  contents: write
 
 jobs:
   build:
@@ -55,6 +52,9 @@ jobs:
   # Allow dependabot to run a after all tests have passed through.
   # This will enable lazy merging.
   dependabot:
+    permissions:
+      pull-requests: write
+      contents: write
     needs: [build]
     runs-on: ubuntu-latest
     if: ${{ github.actor == 'dependabot[bot]' }}
