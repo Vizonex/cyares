@@ -40,7 +40,7 @@ jobs:
     - name: Setup UV
       uses: astral-sh/setup-uv@v7
     - name: Build package
-      run: uv sync --frozen
+      run: uv sync
     - name: Install Pytest
       run: uv pip install -r requirements/test.txt
     - name: Run PyTests
