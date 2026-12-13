@@ -37,19 +37,17 @@ jobs:
       with:
         check-latest: true
         python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-    # I did however need to change how tests works since I am writing a better verison of pycares's tests
-    # since I wanted to move to pytest - Vizonex
-      run: python -m pip install -r requirements/test.txt
+    - name: Setup UV
+      uses: astral-sh/setup-uv@v7
     - name: Build package
-      run: python -m pip install .
-    
+      run: uv sync --frozen
+    - name: Install Pytest
+      run: uv pip install -r requirements/test.txt
     - name: Run PyTests
       env:
         COLOR: yes
         PIP_USER: 1
-      # Run at higher verbosity (This is a newer library after all...)
-      run: pytest tests -vv
+      run: uv run pytest tests -vv
       shell: bash
       
   # Allow dependabot to run a after all tests have passed through.
