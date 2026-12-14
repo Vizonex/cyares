@@ -29,6 +29,14 @@ if has_module("rsloop"):
         )
     )
 
+if has_module("zuvloop"):
+    import zuvloop
+
+    PARAMS.append(
+        pytest.param(
+            ("asyncio", {"loop_factory": zuvloop.new_event_loop}), id="asyncio[zuvloop]"
+        )
+    )
 
 @pytest.fixture(params=PARAMS)
 def anyio_backend(request: pytest.FixtureRequest):

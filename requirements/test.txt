@@ -13,3 +13,4 @@ pytest-codspeed==5.0.4
 pycares==5.2.1
 trio>=0.30.0
 rsloop==0.1.70
+zuvloop==0.0.22; python_version >= "3.12"
