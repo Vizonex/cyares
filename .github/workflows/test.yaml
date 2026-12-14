@@ -11,9 +11,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
-permissions:
-  pull-requests: write
-  contents: write
 
 jobs:
   build:
@@ -23,11 +20,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, windows-11-arm, macos-latest]
-        python-version: ['3.11', '3.12', '3.13', '3.14', '3.14t']
+        # NOTE: 3.15t is broken because it fails to copy resources.
+        python-version: ['3.11', '3.12', '3.13', '3.14', '3.14t', '3.15']
         exclude:
           - os: windows-11-arm # -_- 3.14t is currently giving us the middle finger.
             python-version: '3.14t'
-          
     steps:
     - uses: actions/checkout@v7
       with:
@@ -37,24 +34,25 @@ jobs:
       with:
         check-latest: true
         python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-    # I did however need to change how tests works since I am writing a better verison of pycares's tests
-    # since I wanted to move to pytest - Vizonex
-      run: python -m pip install -r requirements/test.txt
+    - name: Setup UV
+      uses: astral-sh/setup-uv@v7
     - name: Build package
-      run: python -m pip install .
-    
+      run: uv sync
+    - name: Install Pytest
+      run: uv pip install -r requirements/test.txt
     - name: Run PyTests
       env:
         COLOR: yes
         PIP_USER: 1
-      # Run at higher verbosity (This is a newer library after all...)
-      run: pytest tests -vv
+      run: uv run pytest tests -vv
       shell: bash
       
   # Allow dependabot to run a after all tests have passed through.
   # This will enable lazy merging.
   dependabot:
+    permissions:
+      pull-requests: write
+      contents: write
     needs: [build]
     runs-on: ubuntu-latest
     if: ${{ github.actor == 'dependabot[bot]' }}

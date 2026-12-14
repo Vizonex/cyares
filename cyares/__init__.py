@@ -6,6 +6,9 @@ A Cythonic Alternative to Pycares using cython instead of cffi
 for a performance increase.
 
 """
+import warnings
+import sys
+import sysconfig
 
 from .channel import (
     AI_ADDRCONFIG,
@@ -88,8 +91,18 @@ from .resulttypes import (
     URIRecordData,
 )
 
+
+if sysconfig.get_config_var("Py_GIL_DISABLED") and sys.version_info[:2] == (3, 15):
+    warnings.warn(
+        "Cyares Does not fully support 3.15t at the moment\n" \
+        "Your Build may possibly contain a segfault\n" \
+        "SEE: https://github.com/Vizonex/cyares/pull/131#issuecomment-6933553336\n"
+        "For Details",
+        RuntimeWarning
+    )
+
 __author__ = "Vizonex"
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 __all__ = (
     "AI_ADDRCONFIG",
