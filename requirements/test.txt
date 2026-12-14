@@ -9,7 +9,7 @@ idna>=2.1
 # a real dns-server
 dnslib==0.9.26
 # Benchmarking CyAres & Pycares
-pytest-codspeed==5.0.4
+pytest-codspeed==5.1.0
 pycares==5.2.1
 trio>=0.30.0
 rsloop==0.1.70
